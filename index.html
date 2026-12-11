@@ -11,109 +11,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Playfair+Display:wght@600;700&display=swap&subset=cyrillic" rel="stylesheet">
-<style>
-:root{
-  --ink:#14263a; --sea:#0f6e8c; --sea-dark:#0b546c; --sand:#f6efe3; --sun:#f2a33a; --sun-dark:#d98a1f;
-  --white:#fff; --muted:#5b6b7b; --line:#e4dccd;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Manrope',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.2}
-
-header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
-.brand{font-weight:800;text-decoration:none;font-size:1.05rem;letter-spacing:.2px}
-.brand span{color:var(--sea)}
-.top-phone{font-weight:700;text-decoration:none;color:var(--sea-dark);white-space:nowrap}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn-sun{background:var(--sun);color:#2a1a00}
-.btn-sun:hover{background:var(--sun-dark)}
-.btn-wa{background:#1fa855;color:#fff}
-.btn-wa:hover{background:#188a45}
-.btn-line{border-color:rgba(255,255,255,.7);color:#fff}
-.btn-line:hover{background:rgba(255,255,255,.12)}
-
-.hero{background:linear-gradient(135deg,#0b546c 0%,#0f6e8c 55%,#2f8fa8 100%);color:#fff;padding:84px 0 92px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(242,163,58,.55),rgba(242,163,58,0) 70%)}
-.hero .wrap{position:relative;z-index:1}
-.eyebrow{display:inline-block;background:rgba(255,255,255,.14);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:20px}
-.hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:760px;margin-bottom:20px}
-.hero p.lead{font-size:1.15rem;max-width:640px;opacity:.95;margin-bottom:32px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-
-section{padding:72px 0}
-.sec-title{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-bottom:12px}
-.sec-sub{color:var(--muted);max-width:640px;margin-bottom:40px}
-
-.grid{display:grid;gap:18px}
-.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px}
-.card .ic{font-size:1.8rem;margin-bottom:10px}
-.card h3{font-size:1.15rem;margin-bottom:6px;font-family:'Manrope',sans-serif;font-weight:800}
-.card p{color:var(--muted);font-size:.97rem}
-
-.sand{background:var(--sand)}
-.steps{counter-reset:s}
-.step{position:relative;padding:26px 26px 26px 26px;background:var(--white);border-radius:18px;border:1px solid var(--line)}
-.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--sea);color:#fff;font-weight:800;margin-bottom:12px}
-.step h3{font-family:'Manrope',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:6px}
-.step p{color:var(--muted);font-size:.97rem}
-
-.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.chip{padding:10px 18px;border-radius:999px;background:var(--sand);font-weight:700;border:1px solid var(--line)}
-
-.contact{background:var(--ink);color:#fff;text-align:center}
-.contact h2{font-size:clamp(1.7rem,3.6vw,2.5rem);margin-bottom:14px}
-.contact p{max-width:560px;margin:0 auto 28px;opacity:.9}
-.phone-big{display:block;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;text-decoration:none;color:var(--sun);margin-bottom:26px}
-.contact .cta-row{justify-content:center}
-
-.quick{max-width:560px;margin:34px auto 0;background:rgba(255,255,255,.07);border-radius:18px;padding:22px;text-align:left}
-.quick h3{font-family:'Manrope',sans-serif;font-size:1.05rem;margin-bottom:12px}
-.quick label{display:block;font-size:.85rem;margin:10px 0 4px;opacity:.85}
-.quick input,.quick select,.quick textarea{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:inherit}
-.quick select option{color:#000}
-.quick input::placeholder,.quick textarea::placeholder{color:rgba(255,255,255,.55)}
-.quick .btn{width:100%;margin-top:16px}
-.note{font-size:.8rem;opacity:.7;margin-top:10px}
-
-footer{padding:26px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
-
-.float-wa{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1fa855;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.7rem;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-
-@media(max-width:560px){
-  section{padding:52px 0}
-  .hero{padding:56px 0 64px}
-  .top-phone{font-size:.9rem}
-  .btn{width:100%}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#">Андрей <span>Еремин</span></a>
+    <nav class="nav"><a href="#articles">Статьи</a><a href="#photos">Фото</a><a href="#contact">Контакты</a></nav>
     <a class="top-phone" href="tel:+34663356583">+34 663 35 65 83</a>
   </div>
 </header>
 
 <main>
-<section class="hero" style="padding-top:84px">
-  <div class="wrap">
-    <span class="eyebrow">Страхование жилья в Испании</span>
-    <h1>Защитите свою недвижимость в Испании</h1>
-    <p class="lead">Квартира, вилла или дом: полис от пожара, затопления, кражи и природных катастроф. Сравните предложения, выберите лучшее и получите индивидуальный полис онлайн.</p>
-    <div class="cta-row">
-      <a class="btn btn-sun" href="#contact">Получить предложение</a>
-      <a class="btn btn-line" href="tel:+34663356583">Позвонить</a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Страхование жилья в Испании</span>
+      <h1>Защитите свою недвижимость в Испании</h1>
+      <p class="lead">Квартира, вилла или дом: полис от пожара, затопления, кражи и природных катастроф. Сравните предложения, выберите лучшее и получите индивидуальный полис онлайн.</p>
+      <div class="cta-row">
+        <a class="btn btn-sun" href="#contact">Получить предложение</a>
+        <a class="btn btn-line" href="tel:+34663356583">Позвонить</a>
+      </div>
     </div>
+    <div class="hero-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Mallorcancountrysidehouse.JPG/960px-Mallorcancountrysidehouse.JPG" alt="Вилла на Майорке"></div>
   </div>
 </section>
 
@@ -152,6 +74,22 @@ footer{padding:26px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
       <span class="chip">Марбелья</span>
       <span class="chip">И другие города Испании</span>
     </div>
+  </div>
+</section>
+
+<section id="articles">
+  <div class="wrap">
+    <h2 class="sec-title">Статьи о страховании жилья</h2>
+    <p class="sec-sub">Коротко и по делу: что покрывает полис, как выбрать сумму, что учесть при ипотеке, аренде и стихийных бедствиях.</p>
+    <div class="grid g3"><a class="acard" href="articles/chto-pokryvaet-strahovka-zhilya.html"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Ronda_wille.jpg/640px-Ronda_wille.jpg" alt="Виллы в Ронде"><div class="t">Что покрывает страховка жилья в Испании</div><div class="d">Полис на дом или квартиру состоит из нескольких частей. Разберём, что в них входит и на что стоит смотреть при выборе.</div></a><a class="acard" href="articles/strahovka-i-ipoteka.html"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/HouseintheislandofMallorca.JPG/640px-HouseintheislandofMallorca.JPG" alt="Дом на Майорке"><div class="t">Страхование жилья при ипотеке в Испании</div><div class="d">Если вы покупаете недвижимость в Испании в ипотеку, банк, как правило, потребует застраховать её. Что важно знать до подписания.</div></a><a class="acard" href="articles/navodneniya-i-prirodnye-katastrofy.html"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/VillageintheislandofMallorca.JPG/640px-VillageintheislandofMallorca.JPG" alt="Посёлок на Майорке"><div class="t">Наводнения и стихия: что покрывает полис и роль Consorcio</div><div class="d">Испания знает, что такое сильные дожди и ДАНА. Разбираем, как работает защита жилья от стихии и кто платит за экстраординарные риски.</div></a><a class="acard" href="articles/nerezidentam-vtoroj-dom.html"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Mallorcancountrysidehouse.JPG/640px-Mallorcancountrysidehouse.JPG" alt="Вилла на Майорке"><div class="t">Нерезидентам: как застраховать второй дом в Испании</div><div class="d">Если вы приезжаете в Испанию сезонно, дом большую часть года пустует. Это влияет на условия страховки, и об этом лучше знать заранее.</div></a><a class="acard" href="articles/strahovka-pri-sdache-v-arendu.html"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Fachada_Mas%C3%ADa_Mas_de_la_Segarra.jpg/640px-Fachada_Mas%C3%ADa_Mas_de_la_Segarra.jpg" alt="Сельский дом (masía) в Испании"><div class="t">Сдаёте жильё в аренду: какая страховка нужна</div><div class="d">Когда в доме живут арендаторы, риски меняются. Разбираем, что важно учесть владельцу.</div></a><a class="acard" href="articles/kak-vybrat-summu-strahovaniya.html"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/HouseintheislandofMallorca.JPG/640px-HouseintheislandofMallorca.JPG" alt="Дом на Майорке"><div class="t">Как выбрать страховую сумму и не переплатить</div><div class="d">Слишком маленькая сумма страхования опасна, слишком большая означает переплату. Как найти золотую середину.</div></a></div>
+  </div>
+</section>
+
+<section class="sand" id="photos">
+  <div class="wrap">
+    <h2 class="sec-title">Дома, которые мы защищаем</h2>
+    <p class="sec-sub">От городских вилл до сельских домов: полис подбирается под тип вашей недвижимости.</p>
+    <div class="gallery"><figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Ronda_wille.jpg/640px-Ronda_wille.jpg" alt="Виллы в Ронде"><figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:Ronda_wille.jpg" target="_blank" rel="noopener">Andrzej Otrębski</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, Wikimedia Commons</figcaption></figure><figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Fachada_Mas%C3%ADa_Mas_de_la_Segarra.jpg/640px-Fachada_Mas%C3%ADa_Mas_de_la_Segarra.jpg" alt="Сельский дом (masía) в Испании"><figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:Fachada_Mas%C3%ADa_Mas_de_la_Segarra.jpg" target="_blank" rel="noopener">Mayte Gomez</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</figcaption></figure><figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/VillageintheislandofMallorca.JPG/640px-VillageintheislandofMallorca.JPG" alt="Посёлок на Майорке"><figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:VillageintheislandofMallorca.JPG" target="_blank" rel="noopener">Paasikivi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</figcaption></figure><figure><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/HouseintheislandofMallorca.JPG/640px-HouseintheislandofMallorca.JPG" alt="Дом на Майорке"><figcaption>Фото: <a href="https://commons.wikimedia.org/wiki/File:HouseintheislandofMallorca.JPG" target="_blank" rel="noopener">Paasikivi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</figcaption></figure></div>
   </div>
 </section>
 
@@ -194,7 +132,10 @@ footer{padding:26px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Андрей Еремин · Страхование недвижимости в Испании · +34 663 35 65 83</div>
+  <div class="wrap">
+    <p>© 2026 Андрей Еремин · Страхование недвижимости в Испании · +34 663 35 65 83</p>
+    <p class="credits">Фото: Paasikivi (CC BY-SA 4.0), Mayte Gomez (CC BY-SA 4.0), Andrzej Otrębski (CC BY-SA 3.0), Wikimedia Commons. Материалы носят информационный характер и не являются юридической или финансовой консультацией.</p>
+  </div>
 </footer>
 
 <a class="float-wa" href="https://wa.me/34663356583" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">💬</a>
